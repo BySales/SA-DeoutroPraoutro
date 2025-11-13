@@ -1,0 +1,39 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block title %}Criar Conta{% endblock title %}
+
+{% block header %}
+{% endblock header %}
+
+{% block content %}
+    <div class="form-container">
+        
+        <h2 style="margin-bottom: 30px;">Criar Conta</h2>
+        
+        <form method="post" action="{% url 'cadastro' %}"> 
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label for="username">E-mail</label>
+                <input type="text" id="username" name="username" placeholder="seunome@gmail.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" name="password" placeholder="Escolha uma senha forte" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password2">Confirmar Senha</label>
+                <input type="password" id="password2" name="password2" placeholder="Repita a senha forte" required>
+            </div>
+
+            <button type="submit" class="btn-login">Criar Conta</button>
+        </form>
+
+        <p class="link-cadastro" style="color: #a0a0a0;">
+            Já tem uma conta? <a href="{% url 'login' %}">Entrar</a>
+        </p>
+    </div>
+{% endblock content %}

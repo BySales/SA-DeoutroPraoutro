@@ -1,0 +1,54 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block title %}Vitrine de Achados{% endblock title %}
+
+{% block search_bar %}
+<form method="get" action="{% url 'lista_itens' %}" style="margin-top: 10px;">
+    <input type="text" name="q" placeholder="Buscar por chinelos, RG, UFMG..." 
+           style="width: 100%; padding: 10px; border-radius: 5px; border: none; background-color: #333; color: white;">
+</form>
+{% endblock search_bar %}
+
+{% block content %}
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2 style="color: #580F8E; margin: 0;">🌎 Vitrine de Achados Universitários</h2>
+        
+        {% if user.is_authenticated %}
+            <a href="{% url 'anunciar_item' %}" class="btn-anunciar">
+                + Anunciar Item
+            </a>
+        {% endif %}
+    </div>
+    
+    <div class="item-card-grid"> 
+        {% for item in itens_na_loja %}
+            
+            <div class="item-card">
+                
+                <a href="{% url 'detalhe_item' pk=item.pk %}" style="text-decoration: none; color: inherit; display: block;">
+                    <h2>{{ item.nome_item }}</h2>
+                    <img src="{{ item.url_foto }}" alt="{{ item.nome_item }}">
+                    
+                    <p style="font-size: 0.85em; color: #a0a0a0; margin-top: 5px;">
+                        <strong>A História:</strong> {{ item.descricao_bizarra|linebreaksbr|truncatewords:15 }} 
+                        <span style="color: #ff5722; font-weight: bold;">...leia mais</span>
+                    </p>
+                    <p><strong>Preço de Resgate:</strong> {{ item.preco_de_troca }}</p>
+                    
+                    <p style="font-size: 0.8em; color: #ff5722; margin-top: 5px;">
+                        Status: <strong>{{ item.status_venda }}</strong>
+                    </p>
+                </a>
+                
+                <a href="{% url 'detalhe_item' pk=item.pk %}" class="btn-resgate">QUERO RESGATAR!</a>
+            </div>
+            
+        {% empty %}
+            <p style="text-align: center; margin-top: 40px;">
+                Sem itens bizarros na vitrine ainda. Cadastre o primeiro no Admin!
+            </p>
+        {% endfor %}
+    </div>
+{% endblock content %}

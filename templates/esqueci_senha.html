@@ -1,0 +1,32 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block title %}Recuperar Senha{% endblock title %}
+
+{% block header %}
+{% endblock header %}
+
+{% block content %}
+    <div class="form-container">
+        
+        <h2 style="margin-bottom: 5px;">Esqueceu a Senha?</h2>
+        <p style="color: #a0a0a0; margin-bottom: 30px;">
+            Sem problemas. Insira seu e-mail e enviaremos um link de recuperação.
+        </p>
+        
+        <form method="post" action="{% url 'esqueci_senha' %}"> 
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label for="username">E-mail</label>
+                <input type="text" id="username" name="username" placeholder="seunome@gmail.com" required>
+            </div>
+
+            <button type="submit" class="btn-login">Enviar Link de Recuperação</button>
+        </form>
+
+        <p class="link-cadastro" style="color: #a0a0a0;">
+            Lembrou a senha? <a href="{% url 'login' %}">Entrar</a>
+        </p>
+    </div>
+{% endblock content %}

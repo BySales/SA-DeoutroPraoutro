@@ -1,0 +1,250 @@
+/* --- 1. Regras Globais (Mobile-First / Dark Mode) --- */
+
+body {
+    background-color: #121212;
+    color: #f0f0f0;
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    padding: 10px;
+    max-width: 100%;
+}
+
+/* --- 2. Cards de Itens (Home Page) --- */
+
+.item-card {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    padding: 10px; /* Reduzido para compactação */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    
+    /* Layout para compactação */
+    max-height: 400px; 
+    overflow: hidden; 
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.item-card h2 {
+    font-size: 1.1em; /* Reduzido */
+    color: #f0f0f0;
+}
+
+.item-card p {
+    font-size: 0.85em; /* Reduzido */
+}
+
+.item-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+/* Botão de Resgate (Roxo) */
+.btn-resgate {
+    display: block;
+    padding: 10px;
+    background-color: #580F8E !important; /* Roxo Escuro */
+    color: white;
+    text-align: center;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: auto; 
+    
+    /* --- CORREÇÃO FINAL DE LARGURA --- */
+    width: 100%; /* Ocupa a largura total do conteúdo */
+    margin: 0;    /* Remove qualquer margem externa que possa estar causando problemas */
+    
+    /* ESSENCIAL: Garante que o padding não adicione largura extra */
+    box-sizing: border-box; 
+}
+
+/* --- 3. Formulário de Login (Dark Mode) --- */
+
+.form-container {
+    background-color: #1a1a1a;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+    margin: 40px auto;
+    width: 90%;
+}
+
+.form-container h2 {
+    color: #f0f0f0;
+    text-align: left;
+    margin-bottom: 5px;
+    font-size: 1.8em;
+}
+
+/* Ícones Sociais (Google/Apple) */
+.social-login-group {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.btn-social {
+    flex: 1;
+    background-color: #2e2e2e;
+    color: #f0f0f0;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 0 5px;
+    font-size: 2em;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Espaçamento e Inputs */
+.input-group {
+    margin-bottom: 20px; /* Espaço entre os grupos (Senha vs Email) */
+}
+
+.input-group label {
+    display: block;
+    color: #a0a0a0;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+}
+
+.input-group input[type="text"],
+.input-group input[type="password"] {
+    width: 100%;
+    background-color: #2e2e2e;
+    color: #f0f0f0;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 15px 10px;
+    box-sizing: border-box;
+}
+
+/* Foco (Contorno Roxo) */
+.input-group input[type="text"]:focus,
+.input-group input[type="password"]:focus, 
+.input-group input[type="url"]:focus{
+    outline: none;
+    border-color: #580F8E; 
+    box-shadow: 0 0 10px rgba(88, 15, 142, 0.6); 
+}
+
+/* CORREÇÃO DO AUTOFILL (Fundo Branco do Navegador) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus, 
+input:-webkit-autofill:active {
+    -webkit-text-fill-color: #f0f0f0 !important; 
+    -webkit-box-shadow: 0 0 0 1000px #2e2e2e inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Botão Principal Login/Cadastro */
+.btn-login {
+    width: 100%;
+    padding: 18px;
+    background-color: #580F8E !important;
+    color: white !important;
+    border: none;
+    border-radius: 10px !important;
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+.link-cadastro {
+    text-align: center;
+}
+
+.link-cadastro a, 
+.link-esqueci a {
+    color: #580F8E;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* --- 4. Media Query (Ajuste para Desktop/Tablet) --- */
+
+@media (min-width: 768px) {
+    
+    .container {
+        max-width: 1200px; 
+        margin: 0 auto; 
+        padding: 20px;
+    }
+
+    /* Layout em 3 Colunas (Tablet) */
+    .item-card-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr); 
+        gap: 20px; 
+    }
+    
+    .form-container {
+        max-width: 400px;
+    }
+}
+
+/* --- Media Query (Ajuste para Desktop GRANDE) --- */
+
+@media (min-width: 1200px) {
+    .container {
+        max-width: 1400px; /* Aumenta a largura total para caber 5 */
+        margin: 0 auto; 
+    }
+
+    /* Layout em 5 Colunas (Desktop Grande) */
+    .item-card-grid {
+        grid-template-columns: repeat(5, 1fr); /* <<-- 5 COLUNAS */
+        gap: 15px; 
+    }
+}
+
+.input-group input[type="text"],
+.input-group input[type="password"],
+.input-group input[type="url"],
+.input-group textarea, /* Adicionado para arrumar a caixa de descrição */
+.input-group select { /* Adicionado para arrumar o menu Categoria */
+    width: 100%;
+    background-color: #2e2e2e;
+    color: #f0f0f0; /* Garante que o texto digitado seja claro */
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 15px 10px;
+    box-sizing: border-box;
+    /* Ajuste para o texto longo */
+    resize: vertical; 
+    min-height: 50px; 
+}
+
+/* Opcional: Ajuste específico para a caixa de descrição (textarea) */
+.input-group textarea {
+    min-height: 120px;
+    padding-top: 10px; /* Garante que o texto não fique colado no topo */
+}
+.btn-anunciar {
+    background-color: #580F8E;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9em;
+    transition: background-color 0.3s;
+}
+.btn-anunciar:hover {
+    background-color: #450b69; /* Roxo ligeiramente mais escuro no hover */
+}

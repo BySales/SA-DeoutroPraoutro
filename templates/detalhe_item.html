@@ -1,0 +1,69 @@
+{% extends "base.html" %} 
+
+{% block title %}{{ item.nome_item }}{% endblock title %}
+
+{% block content %}
+    <div class="form-container" style="max-width: 800px; margin-top: 30px; padding: 30px;">
+        
+        <p style="text-align: left; margin-bottom: 20px;">
+            <a href="{% url 'lista_itens' %}" style="color: #ff5722; text-decoration: none; font-weight: bold;">
+                ← Voltar para a Vitrine
+            </a>
+        </p>
+        
+        <h2 style="color: #580F8E; font-size: 1.8em; margin-bottom: 5px;">{{ item.nome_item }}</h2>
+        <p style="color: #ff5722; font-size: 0.9em; margin-bottom: 20px;">Status: <strong>{{ item.status_venda }}</strong></p>
+        
+        <div style="display: flex; gap: 30px; flex-wrap: wrap;">
+            
+            <div style="flex: 1 1 300px;">
+                <img src="{{ item.url_foto }}" alt="{{ item.nome_item }}" style="width: 100%; height: auto; border-radius: 8px;">
+                
+                <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                    <li style="margin-bottom: 10px;"><strong>Categoria:</strong> {{ item.get_categoria_display }}</li>
+                    <li style="margin-bottom: 10px;"><strong>Achado em:</strong> {{ item.local_achado }}</li>
+                    <li style="margin-bottom: 10px;"><strong>Registrado em:</strong> {{ item.data_achado|date:"d/m/Y H:i" }}</li>
+                </ul>
+            </div>
+            
+            <div style="flex: 2 1 400px;">
+                <h3 style="color: #f0f0f0;">A História Completa do Achado Bizarro</h3>
+                <p style="color: #a0a0a0; white-space: pre-wrap;">{{ item.descricao_bizarra }}</p>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #333;">
+                    <h3 style="color: #ff5722;">Preço de Resgate</h3>
+                    <p style="font-size: 1.5em; font-weight: bold; color: #f0f0f0;">{{ item.preco_de_troca }}</p>
+                </div>
+                
+                <button type="button" class="btn-resgate" style="width: 100%; padding: 15px; margin-top: 20px; background-color: #580F8E !important;">
+                    INICIAR O RESGATE (TROCA)
+                </button>
+
+                {% if request.user.is_authenticated and request.user == item.user %}
+                    <p style="text-align: center; margin-top: 15px;">
+                        <a href="{% url 'editar_item' pk=item.pk %}" style="color: #580F8E; text-decoration: underline;">Editar Anúncio</a> | 
+                        
+                        <form id="delete-form" method="post" action="{% url 'deletar_item' pk=item.pk %}" style="display: inline;">
+                            {% csrf_token %}
+                            <button type="submit" 
+                                    style="color: red; 
+                                           background: none; 
+                                           border: none; 
+                                           padding: 0; 
+                                           cursor: pointer; 
+                                           font-size: 1em; 
+                                           font-family: inherit; 
+                                           display: inline; 
+                                           text-decoration: underline;
+                                           margin-left: 5px;" 
+                                    onclick="return confirm('ATENÇÃO! Você tem certeza que deseja excluir o item? Esta ação é permanente!');">
+                                Excluir Anúncio
+                            </button>
+                        </form>
+                    </p>
+                {% endif %}
+            </div>
+        </div>
+        
+    </div>
+{% endblock content %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %} 
+{% load static %}
+
+{% block title %}Entrar na Loja{% endblock title %}
+
+{% block header %}
+{% endblock header %}
+
+{% block content %}
+    <div class="form-container">
+        
+        <h2 style="margin-bottom: 5px;">Entrar</h2>
+        <p style="color: #a0a0a0; margin-bottom: 30px;">
+            Entre com um dos seguintes
+        </p>
+
+        <div class="social-login-group">
+            <button class="btn-social google"><i class="fab fa-google"></i></button>
+            
+            <button class="btn-social apple"><i class="fab fa-apple"></i></button> 
+        </div>
+        
+        <form method="post" action="{% url 'login' %}"> 
+            {% csrf_token %}
+
+            <div class="input-group">
+                <label for="username">E-mail</label>
+                <input type="text" id="username" name="username" placeholder="anarosavoltacmg@gmail.com" required>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" name="password" placeholder="Lembra sua senha, mano?" required>
+            </div>
+
+            <button type="submit" class="btn-login">Entrar</button>
+        </form>
+
+        <p class="link-cadastro" style="color: #a0a0a0;">
+            Não tem uma conta? <a href="{% url 'cadastro' %}">Crie uma conta</a>
+        </p>
+        
+        <p class="link-esqueci" style="text-align: center; margin-top: 5px;">
+             <a href="{% url 'esqueci_senha' %}">Esqueceu a senha?</a>
+        </p>
+    </div>
+{% endblock content %}

@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}Achado não é roubado{% endblock title %}</title>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    
+    <link rel="stylesheet" href="{% static 'loja/style.css' %}">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    {% block extra_head %}{% endblock extra_head %}
+</head>
+<body>
+    
+    {% block header %}
+    <header style="background-color: #1a1a1a; color: #f0f0f0; padding: 15px;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h1 style="font-size: 1.2em; margin: 0;">
+                <a href="{% url 'lista_itens' %}" style="color:white; text-decoration: none;">Achado não é roubado</a>
+            </h1>
+            <nav>
+                {% if user.is_authenticated %}
+                    <span style="font-size: 0.9em; margin-right: 10px;">Olá, {{ user.username }}!</span>
+                    <a href="{% url 'logout' %}" style="color:#ff5722;">Sair</a>
+                {% else %}
+                    <a href="{% url 'login' %}" style="color:#ff5722;">Login</a>
+                {% endif %}
+            </nav>
+        </div>
+        {% block search_bar %}
+        {% endblock search_bar %}
+    </header>
+    {% endblock header %}
+
+    {% if messages %}
+        <ul class="messages" style="list-style: none; padding: 10px; text-align: center;">
+            {% for message in messages %}
+                <li{% if message.tags %} class="{{ message.tags }}"{% endif %} style="color: {% if message.tags == 'error' %}red{% else %}green{% endif %}; font-weight: bold;">
+                    {{ message }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <div class="container">
+        {% block content %}
+        {% endblock content %}
+    </div>
+
+</body>
+</html>
